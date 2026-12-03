@@ -69,6 +69,7 @@ function renderizarReservas(reservas) {
 async function carregar() {
   salas = await api('/api/salas');
   renderizarSalas();
+  iniciarAgenda(salas);
   renderizarReservas(await api('/api/reservas'));
 }
 
