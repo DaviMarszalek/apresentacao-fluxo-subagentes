@@ -48,7 +48,13 @@ Rename-Item _mcp.json .mcp.json
 > "args": ["--no", "--", "playwright-mcp", "--caps=devtools", "--viewport-size=1280x720", "--output-dir=evidencias/_tmp"]
 > ```
 
-## Passo 4 — Instale e teste o app
+> **Atalho:** depois de renomear, abra `claude` na pasta e rode **`/configurar-ambiente`**.
+> A skill faz o Passo 4 inteiro sozinha: confere o Node, roda `npm install`, popula o banco, roda os
+> testes, sobe o app, verifica o MCP do Playwright e o Chrome, e no fim mostra um relatório `AMBIENTE OK`.
+> Depois **feche essa sessão** e siga para o Passo 5: o MCP só conecta numa sessão aberta depois do `npm install`.
+> Faça isso antes da apresentação, não ao vivo.
+
+## Passo 4 — Instale e teste o app (manual)
 
 ```bash
 npm install          # instala o Express e o MCP do Playwright (versão travada)
