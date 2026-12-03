@@ -1,13 +1,9 @@
 {
   "mcpServers": {
     "playwright": {
-      "command": "cmd",
+      "command": "node",
       "args": [
-        "/c",
-        "npx",
-        "--no",
-        "--",
-        "playwright-mcp",
+        "node_modules/@playwright/mcp/cli.js",
         "--caps=devtools",
         "--viewport-size=1280x720",
         "--output-dir=evidencias/_tmp"

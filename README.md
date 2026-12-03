@@ -8,15 +8,9 @@ Você fala só com o **orquestrador**; ele distribui o trabalho para os outros a
 
 ---
 
-## Passo 1 — Instale os requisitos
+## Passo 1 — Instale o Claude Code e o Git
 
-| Ferramenta | Para quê |
-|---|---|
-| **Node 20+** | rodar o app e os testes |
-| **Git** | branch da funcionalidade |
-| **Google Chrome** | o QA testa a tela pelo Playwright |
-| **Claude Code** atualizado | o time de agentes (Agent Teams) |
-| **GitHub CLI (`gh`)** autenticado (`gh auth login`) | o agente `dev-github` abre o PR |
+Só isso. Todo o resto (Node, dependências, banco, Chrome, Playwright, GitHub CLI) a skill do Passo 3 instala.
 
 ## Passo 2 — Baixe o projeto
 
@@ -25,42 +19,26 @@ git clone https://github.com/LuizKirsch/apresentacao-fluxo-subagentes.git
 cd apresentacao-fluxo-subagentes
 ```
 
-## Passo 3 — Configure o ambiente
-
-> **macOS/Linux:** o `.mcp.json` vem no formato do Windows (`cmd /c npx ...`). Troque por:
-> ```json
-> "command": "npx",
-> "args": ["--no", "--", "playwright-mcp", "--caps=devtools", "--viewport-size=1280x720", "--output-dir=evidencias/_tmp"]
-> ```
-
-> **Atalho:** abra `claude` na pasta e rode **`/configurar-ambiente`**.
-> A skill faz o Passo 4 inteiro sozinha: confere o Node, roda `npm install`, popula o banco, roda os
-> testes, sobe o app, verifica o MCP do Playwright e o Chrome, e no fim mostra um relatório `AMBIENTE OK`.
-> Depois **feche essa sessão** e siga para o Passo 5: o MCP só conecta numa sessão aberta depois do `npm install`.
-> Faça isso antes da apresentação, não ao vivo.
-
-## Passo 4 — Instale e teste o app (manual)
+## Passo 3 — Rode a skill de configuração
 
 ```bash
-npm install          # instala o Express e o MCP do Playwright (versão travada)
-npm run db:seed      # cria o banco com reservas de exemplo para amanhã
-npm test             # deve passar tudo
-npm start            # abra http://localhost:3000
+claude
 ```
 
-Confira o MCP do Playwright: `npm run mcp:verificar` (deve mostrar a versão).
+1. Aceite **confiar no projeto** quando o Claude Code perguntar.
+2. Digite **`/configurar-ambiente`** e aprove os comandos que ele pedir.
+3. Espere o relatório `AMBIENTE OK` e feche a sessão (`/exit`).
 
-> Rode o `npm install` **antes** de abrir o Claude Code. Se esquecer, rode `/mcp` dentro da sessão para reconectar.
+Se o relatório pedir, faça login no GitHub com `! gh auth login` (só é preciso para o agente abrir o PR).
 
-## Passo 5 — Rode a demo
+## Passo 4 — Rode a demo
 
 ```bash
 claude --agent orquestrador
 ```
 
-1. Na primeira vez, aceite **confiar no projeto** (sem isso as definições de `.claude/agents/` não valem).
-2. Cole o texto de [`docs/pedido-demo.md`](docs/pedido-demo.md).
-3. Acompanhe:
+1. Cole o texto de [`docs/pedido-demo.md`](docs/pedido-demo.md).
+2. Acompanhe:
    - **↑ ↓** no painel abaixo do prompt escolhe um agente; **Enter** abre a conversa dele.
    - **Ctrl+T** mostra/esconde a lista de tarefas compartilhada.
    - Pedidos de permissão aparecem na sessão do orquestrador. `git push` e `gh` **não** estão
@@ -72,7 +50,7 @@ O roteiro da apresentação (com plano B) está em [`docs/roteiro-apresentacao.m
 > (tudo no mesmo terminal) funciona sem instalar nada; para painéis, use WSL + tmux e
 > `claude --teammate-mode tmux`.
 
-## Passo 6 — Resete entre ensaios
+## Passo 5 — Resete entre ensaios
 
 ```bash
 git switch main

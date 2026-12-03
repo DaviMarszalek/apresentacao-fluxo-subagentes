@@ -1,34 +1,40 @@
 ---
 name: configurar-ambiente
-description: Configura a máquina do zero para rodar o projeto — verifica/instala o Node, instala dependências, sobe e popula o banco, prepara o navegador do Playwright e confirma que o app responde. Use na primeira vez no projeto, em máquina nova, ou quando o ambiente quebrar.
+description: Configura a máquina do zero para rodar o projeto — instala o que faltar (Node, Chrome, gh), instala dependências, sobe e popula o banco, roda os testes, confirma que o app responde e que o MCP do Playwright está pronto. Use na primeira vez no projeto, em máquina nova, ou quando o ambiente quebrar.
 ---
 
 # Configurar o ambiente
 
-Objetivo: sair de "acabei de clonar" para "app rodando com dados de demo e navegador pronto para o QA".
-Execute os passos **em ordem** e pare no primeiro que falhar, informando o erro ao `team-lead`.
+Objetivo: sair de "acabei de clonar" para "pronto para rodar `claude --agent orquestrador`".
+A pessoa que rodou a skill **não deve precisar configurar nada à mão**: você faz tudo.
 
-Detecte o sistema antes de começar (`node -p process.platform` se o Node existir; senão `uname` ou `$env:OS`).
-Onde os comandos mudarem, use a coluna do sistema detectado.
+## Quem está rodando
 
-## 1. Node.js
+- **Uma pessoa rodou `/configurar-ambiente`** (sessão normal, sem time): você resolve tudo.
+  Quando faltar um programa, instale com o comando da tabela — o Claude Code pede a permissão da pessoa
+  antes de executar. Só pare se ela recusar ou se a instalação falhar.
+- **Você é o `devops` do time**: instalar programas é decisão do humano. Não instale; escale ao `team-lead`
+  com a versão encontrada e o comando sugerido. Os outros passos você faz normalmente.
 
-Versão mínima: **20** (recomendada: a do `.nvmrc`, 22).
+Execute os passos **em ordem**. Detecte o sistema primeiro (`uname` no bash; `$env:OS` no PowerShell)
+e use a linha do sistema detectado nas tabelas.
+
+## 1. Node.js (mínimo 20, recomendado 22 — `.nvmrc`)
 
 ```
 node -v
 ```
 
-Se não existir ou for menor que 20:
+Ausente ou menor que 20 → instale:
 
-| Sistema | Como instalar |
+| Sistema | Comando |
 |---|---|
-| Windows | `winget install OpenJS.NodeJS.LTS` (depois, abrir um terminal novo) |
-| macOS | `brew install node@22` ou `nvm install` (lê o `.nvmrc`) |
-| Linux | `nvm install` (lê o `.nvmrc`); sem nvm: instalar o nvm primeiro pelo script oficial |
+| Windows | `winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements` |
+| macOS | `brew install node@22` (sem Homebrew: avise a pessoa para instalar em https://brew.sh) |
+| Linux | `curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh \| bash` e depois `. ~/.nvm/nvm.sh && nvm install` |
 
-**Instalar software na máquina é decisão do humano.** Não instale por conta própria:
-escale ao `team-lead` dizendo a versão encontrada e o comando sugerido, e espere a autorização.
+No Windows, o terminal atual não enxerga o Node recém-instalado. Use o caminho completo nos passos seguintes
+(`"C:/Program Files/nodejs/npm.cmd"`) ou acrescente `C:\Program Files\nodejs` ao `PATH` do comando.
 
 ## 2. Dependências
 
@@ -36,20 +42,24 @@ escale ao `team-lead` dizendo a versão encontrada e o comando sugerido, e esper
 npm install
 ```
 
-Erro de rede ou de permissão → reporte a mensagem exata; não tente `sudo` nem `--force`.
+Isso instala também o MCP do Playwright (`@playwright/mcp`, versão travada no `package.json`).
+Erro de rede ou permissão → mostre a mensagem exata; não use `sudo` nem `--force`.
 
 ## 3. Banco de dados
 
-O banco é um arquivo JSON (`data/db.json`), criado automaticamente. "Subir o banco" aqui é criar e popular:
+O banco é um arquivo JSON (`data/db.json`). Crie e popule com dados de demo:
+
+```
+npm run db:seed
+```
 
 | Comando | Quando usar |
 |---|---|
-| `npm run db:seed` | **Padrão.** Salas + reservas de exemplo para amanhã (horários encostados e intervalos livres para testar conflito e agenda) |
+| `npm run db:seed` | **Padrão.** Salas + reservas de exemplo para amanhã |
 | `npm run db:reset` | Banco limpo, sem reservas |
-| `npm run db:status` | Conferir onde está o arquivo e quantos registros tem |
+| `npm run db:status` | Onde está o arquivo e quantos registros tem |
 
-Banco em outro arquivo (ex.: testes isolados): defina `DB_PATH` antes do comando
-(Linux/macOS: `DB_PATH=data/dev-a.json npm run db:seed` · PowerShell: `$env:DB_PATH="data/dev-a.json"; npm run db:seed`).
+Banco em outro arquivo: defina `DB_PATH` antes do comando.
 
 ## 4. Testes
 
@@ -57,75 +67,55 @@ Banco em outro arquivo (ex.: testes isolados): defina `DB_PATH` antes do comando
 npm test
 ```
 
-Precisa passar 100% antes de qualquer pessoa começar a trabalhar.
+Precisa passar 100%. Falhou → mostre a saída e pare.
 
-## 5. Subir o app e verificar
+## 5. App no ar
 
-Suba em segundo plano e confirme que responde:
+Suba em segundo plano (`npm start`) e confirme:
 
 ```
-npm start
+node -e "fetch('http://localhost:3000/api/salas').then(r=>r.json()).then(s=>console.log(s.length + ' salas'))"
 ```
 
-Verificação (em outro comando): `GET http://localhost:3000/api/salas` deve devolver 4 salas.
-Use `node -e "fetch('http://localhost:3000/api/salas').then(r=>r.json()).then(s=>console.log(s.length + ' salas'))"`
-(funciona em qualquer sistema, sem curl).
+Deve mostrar `4 salas`. Porta ocupada → suba com `PORT=3005` (PowerShell: `$env:PORT=3005`) e informe a porta.
+Depois da verificação, pode derrubar o app: o time sobe o seu durante a demo.
 
-Porta ocupada → use `PORT=3005` (ou `$env:PORT=3005`) e informe a porta usada.
+## 6. MCP do Playwright e Chrome
 
-Alternativa com Docker (se o humano preferir): `docker compose up -d --build` e a mesma verificação.
+1. `npm run mcp:verificar` → deve mostrar a versão do `package.json` (hoje `0.0.86`). Não troque a versão.
+2. `.mcp.json` e `.claude/settings.json` já vêm prontos no repositório e funcionam em qualquer sistema. **Não edite.**
+3. Chrome instalado?
+   - Windows: existe `C:\Program Files\Google\Chrome\Application\chrome.exe`?
+   - macOS: existe `/Applications/Google Chrome.app`?
+   - Linux: `which google-chrome`
 
-## 6. MCP do Playwright (navegador do QA)
+   Ausente → `npx playwright install chrome`.
 
-O QA testa pela interface com o servidor MCP `playwright`. Ele é **dependência do projeto**
-(`@playwright/mcp` em `devDependencies`, versão travada), então o `npm install` do passo 2 já instalou.
-O `.mcp.json` roda a cópia local (`npx --no -- playwright-mcp`): nada é baixado na hora da demo.
+## 7. GitHub CLI (só para a etapa do PR)
 
-### 6.1 Pacote instalado
-```
-npm run mcp:verificar
-```
-Deve mostrar `Version 0.0.86` (ou a versão do `package.json`).
-Se falhar: `npm install` de novo e repita. **Não** troque para `@latest` nem atualize a versão sem o `team-lead`.
+`gh auth status`
 
-### 6.2 Configuração do projeto
-Confira que existem:
-- `.mcp.json` na raiz, com o servidor `playwright`;
-- `"enabledMcpjsonServers": ["playwright"]` em `.claude/settings.json`.
+- `gh` ausente → instale (Windows: `winget install -e --id GitHub.cli`; macOS: `brew install gh`;
+  Linux: pacote `gh` da distribuição).
+- Não autenticado → o login é interativo; você não consegue fazer. Peça à pessoa para digitar
+  `! gh auth login` no prompt. Não bloqueia o resto: só o PR depende disso.
 
-Se um dos dois faltar, avise o `team-lead` — são arquivos de configuração do humano, não edite sem autorização.
+## 8. Relatório
 
-### 6.3 Chrome
-O MCP usa o Google Chrome instalado na máquina.
-- Windows: existe `C:\Program Files\Google\Chrome\Application\chrome.exe`?
-- macOS: existe `/Applications/Google Chrome.app`?
-- Linux: `which google-chrome`
-
-Sem Chrome → escale ao `team-lead` sugerindo `npx playwright install chrome` (instala software na máquina: precisa de autorização).
-
-### 6.4 Conexão na sessão
-```
-claude mcp list
-```
-`playwright` deve aparecer como conectado.
-
-Atenção: o Claude Code conecta os servidores MCP **quando a sessão abre**. Se o pacote só foi instalado agora,
-a sessão atual não vê o MCP. Nesse caso, avise o `team-lead`:
-> "MCP do Playwright instalado, mas a sessão precisa reconectar: rode `/mcp` e reconecte o `playwright`."
-
-### 6.5 Teste de fumaça (opcional, recomendado antes da demo)
-Peça ao `qa` para abrir `http://localhost:3000`, tirar um print em `evidencias/_tmp/fumaca.png`,
-gravar 3 segundos de vídeo e fechar o navegador. Confirme que os dois arquivos existem e apague-os.
-
-## 7. Relatório
-
-Mande ao `team-lead`:
+**Para a pessoa** (sessão normal), termine com:
 
 ```
 AMBIENTE OK
-Node: vXX | npm: vXX | Sistema: ...
-Banco: <arquivo> (<n> salas, <n> reservas)
-App: http://localhost:<porta> respondendo
-Testes: <n> passando
-Playwright MCP: v<versão> instalado | conectado na sessão: sim/não (reconectar com /mcp) | Chrome: ok/ausente
+Node: vXX | Banco: <n> salas, <n> reservas | Testes: <n> passando
+App: respondeu em http://localhost:<porta>
+Playwright MCP: v<versão> | Chrome: ok
+GitHub CLI: autenticado | falta rodar `! gh auth login`
+
+Próximo passo: feche esta sessão (/exit) e rode:
+  claude --agent orquestrador
 ```
+
+Explique em uma linha por que fechar: o MCP do Playwright só conecta numa sessão aberta depois do `npm install`.
+
+**Para o `team-lead`** (você é o `devops`), mande o mesmo bloco, trocando o "Próximo passo" por
+`conectado na sessão: sim/não (reconectar com /mcp)` — confira com `claude mcp list`.
