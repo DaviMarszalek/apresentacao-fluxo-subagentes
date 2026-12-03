@@ -42,8 +42,11 @@ git push -u origin feat/<funcionalidade>
 ## 4. Abrir o PR
 Monte a descrição a partir dos arquivos do time e abra com:
 ```
-gh pr create --base main --title "<título curto>" --body-file <arquivo-com-a-descricao>
+gh pr create --repo <dono/repo do origin> --base main --title "<título curto>" --body-file <arquivo-com-a-descricao>
 ```
+
+**Sempre passe `--repo` com o repositório do `origin`** (tire o `dono/repo` de `git remote get-url origin`).
+O projeto costuma ser um fork: sem `--repo`, o `gh` abre o PR no repositório original, de outra pessoa.
 
 Modelo da descrição:
 ```markdown

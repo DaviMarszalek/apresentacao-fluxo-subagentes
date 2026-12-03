@@ -12,12 +12,17 @@ Você fala só com o **orquestrador**; ele distribui o trabalho para os outros a
 
 Só isso. Todo o resto (Node, dependências, banco, Chrome, Playwright, GitHub CLI) a skill do Passo 3 instala.
 
-## Passo 2 — Baixe o projeto
+## Passo 2 — Faça o fork e baixe o projeto
+
+1. No GitHub, clique em **Fork** em https://github.com/LuizKirsch/apresentacao-fluxo-subagentes.
+2. Clone o **seu** fork:
 
 ```bash
-git clone https://github.com/LuizKirsch/apresentacao-fluxo-subagentes.git
+git clone https://github.com/<seu-usuario>/apresentacao-fluxo-subagentes.git
 cd apresentacao-fluxo-subagentes
 ```
+
+O PR que o time de agentes abre no fim vai para o seu fork, não para o repositório original.
 
 ## Passo 3 — Rode a skill de configuração
 
