@@ -1,0 +1,90 @@
+/* style.css — visual simples e limpo, sem dependências */
+
+:root {
+  --fundo: #f6f7f9;
+  --cartao: #ffffff;
+  --texto: #1f2328;
+  --suave: #6b7280;
+  --borda: #e5e7eb;
+  --destaque: #2563eb;
+  --ok: #15803d;
+  --erro: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+header {
+  padding: 2rem 1.5rem 1rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+header h1 { margin: 0; }
+header p { margin: 0.25rem 0 0; color: var(--suave); }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+section {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+section h2 { margin-top: 0; font-size: 1.1rem; }
+
+.grade-salas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+.sala {
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+.sala h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.sala p { margin: 0; color: var(--suave); font-size: 0.9rem; }
+
+form { display: grid; gap: 0.75rem; }
+label { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--suave); }
+input, select {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--texto);
+}
+.linha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+
+button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: white;
+  cursor: pointer;
+}
+
+#mensagem { margin: 0; min-height: 1.2em; }
+#mensagem.ok { color: var(--ok); }
+#mensagem.erro { color: var(--erro); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--borda); }
+th { color: var(--suave); font-weight: 500; }
+td.vazio { color: var(--suave); text-align: center; padding: 1.5rem; }

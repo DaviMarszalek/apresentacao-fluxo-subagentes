@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva de Salas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Reserva de Salas</h1>
+    <p>Escolha uma sala, o horário e pronto.</p>
+  </header>
+
+  <main>
+    <!-- Lista de salas (preenchida pelo app.js) -->
+    <section>
+      <h2>Salas</h2>
+      <div id="salas" class="grade-salas"></div>
+    </section>
+
+    <!-- Formulário de nova reserva -->
+    <section>
+      <h2>Nova reserva</h2>
+      <form id="form-reserva">
+        <label>Sala
+          <select name="salaId" required></select>
+        </label>
+        <label>Título da reunião
+          <input name="titulo" placeholder="Ex.: Planning da sprint" required />
+        </label>
+        <label>Responsável
+          <input name="responsavel" placeholder="Seu nome" required />
+        </label>
+        <div class="linha">
+          <label>Data
+            <input type="date" name="data" required />
+          </label>
+          <label>Início
+            <input type="time" name="horaInicio" required />
+          </label>
+          <label>Fim
+            <input type="time" name="horaFim" required />
+          </label>
+        </div>
+        <button type="submit">Reservar</button>
+        <p id="mensagem" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Lista de reservas -->
+    <section>
+      <h2>Reservas</h2>
+      <table>
+        <thead>
+          <tr><th>Sala</th><th>Título</th><th>Responsável</th><th>Data</th><th>Horário</th></tr>
+        </thead>
+        <tbody id="reservas"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "--no",
+        "--",
+        "playwright-mcp",
+        "--caps=devtools",
+        "--viewport-size=1280x720",
+        "--output-dir=evidencias/_tmp"
+      ]
+    }
+  }
+}

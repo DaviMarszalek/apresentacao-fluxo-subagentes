@@ -1,0 +1,25 @@
+{
+  "name": "reserva-salas-multiagentes",
+  "version": "1.0.0",
+  "description": "App simples de reserva de salas usado como palco para uma demo de multi-agentes com Claude Code (Agent Teams).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "db:reset": "node scripts/db.js reset",
+    "db:seed": "node scripts/db.js seed",
+    "db:status": "node scripts/db.js status",
+    "mcp:verificar": "npx --no -- playwright-mcp --version"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.86"
+  }
+}
