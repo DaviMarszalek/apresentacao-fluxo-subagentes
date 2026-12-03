@@ -72,3 +72,9 @@ test('bloqueia reserva que contém outra na mesma sala', async () => {
   const resposta = await reservar({ ...reservaExistente, inicio: '2026-12-10T08:00', fim: '2026-12-10T11:00' });
   assert.equal(resposta.status, 409);
 });
+
+test('[Parte A, critério 4] dado reserva até 10:00 quando reservo a partir das 10:00 na mesma sala então 201', async () => {
+  await reservar(reservaExistente);
+  const resposta = await reservar({ ...reservaExistente, inicio: '2026-12-10T10:00', fim: '2026-12-10T11:00' });
+  assert.equal(resposta.status, 201);
+});

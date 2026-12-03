@@ -60,7 +60,7 @@ function validarDadosBasicos({ salaId, titulo, responsavel, inicio, fim }) {
 }
 
 // Diz se dois intervalos AAAA-MM-DDTHH:MM se sobrepõem.
-// PENDENTE: D1 (docs/especificacao.md, A4) — hoje fim exclusivo: 10:00 encostando em 10:00 não conflita.
+// Regra: ver docs/especificacao.md, Parte A, critério 4 — fim exclusivo: 10:00 encostando em 10:00 não conflita.
 function temSobreposicao(inicioA, fimA, inicioB, fimB) {
   return inicioA < fimB && inicioB < fimA;
 }
