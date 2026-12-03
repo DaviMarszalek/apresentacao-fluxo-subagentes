@@ -25,22 +25,7 @@ git clone https://github.com/LuizKirsch/apresentacao-fluxo-subagentes.git
 cd apresentacao-fluxo-subagentes
 ```
 
-## Passo 3 — Ative a configuração dos agentes
-
-A configuração do Claude Code está guardada com `_` no lugar do `.` para não ser carregada
-por engano. Renomeie antes de usar:
-
-```bash
-# macOS / Linux / Git Bash
-mv _claude .claude
-mv _mcp.json .mcp.json
-```
-
-```powershell
-# PowerShell
-Rename-Item _claude .claude
-Rename-Item _mcp.json .mcp.json
-```
+## Passo 3 — Configure o ambiente
 
 > **macOS/Linux:** o `.mcp.json` vem no formato do Windows (`cmd /c npx ...`). Troque por:
 > ```json
@@ -48,7 +33,7 @@ Rename-Item _mcp.json .mcp.json
 > "args": ["--no", "--", "playwright-mcp", "--caps=devtools", "--viewport-size=1280x720", "--output-dir=evidencias/_tmp"]
 > ```
 
-> **Atalho:** depois de renomear, abra `claude` na pasta e rode **`/configurar-ambiente`**.
+> **Atalho:** abra `claude` na pasta e rode **`/configurar-ambiente`**.
 > A skill faz o Passo 4 inteiro sozinha: confere o Node, roda `npm install`, popula o banco, roda os
 > testes, sobe o app, verifica o MCP do Playwright e o Chrome, e no fim mostra um relatório `AMBIENTE OK`.
 > Depois **feche essa sessão** e siga para o Passo 5: o MCP só conecta numa sessão aberta depois do `npm install`.
@@ -121,8 +106,8 @@ No GitHub, feche o PR de teste e apague a branch remota.
 ```
 .
 ├── CLAUDE.md                  # contexto + regras do time (todo agente lê)
-├── _mcp.json → .mcp.json      # MCP do Playwright (usado pelo QA)
-├── _claude/  → .claude/
+├── .mcp.json                  # MCP do Playwright (usado pelo QA)
+├── .claude/
 │   ├── settings.json          # liga o Agent Teams e pré-aprova comandos comuns
 │   ├── rules/                 # padrões de código: geral, backend, frontend, testes
 │   ├── agents/                # um arquivo por papel (orquestrador, analista, devops, dev, qa, ux, dev-github)
