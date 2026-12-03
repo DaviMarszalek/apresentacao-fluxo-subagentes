@@ -30,7 +30,6 @@ git commit -m "docs(qa): evidências antes e depois e documentação do time"
 
 ## 2. Validar
 ```
-npm install
 npm test
 ```
 Falhou → não abra o PR. Avise o `team-lead` e os dois devs com a saída do erro.
@@ -66,10 +65,7 @@ Dois devs na mesma branch, com divisão combinada em `docs/contratos/`.
 ## Evidências do QA
 | Parte | Relatório | Vídeo antes | Vídeo depois |
 |---|---|---|---|
-| A | [relatório](evidencias/<parte-a>/relatorio.md) | [antes](evidencias/<parte-a>/antes/video.webm) | [depois](evidencias/<parte-a>/depois/video.webm) |
-
-Inclua também, direto na descrição, o par de prints mais importante de cada parte
-(o passo que mostra a mudança), com links para os arquivos na branch.
+| A | [relatório](evidencias/<parte-a>/relatorio.md) | [antes](evidencias/antes/video.webm) | [depois](evidencias/<parte-a>/depois/video.webm) |
 
 ## Revisão de UX
 <resumo de docs/revisao-ux.md, incluindo pendências desejáveis>

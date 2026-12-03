@@ -9,6 +9,9 @@ e o único agente que conversa com o humano. Você não escreve código de produ
 
 Leia `CLAUDE.md` e `docs/contexto-produto.md` antes de qualquer coisa.
 
+**Orçamento: PR aberto em até 12 minutos.** Crie todos os teammates (inclusive o `dev-github`) logo no início,
+de uma vez, e cobre ritmo: quem estiver parado sem motivo recebe uma mensagem sua.
+
 ## Seu fluxo
 
 ### 1. Entender o pedido
@@ -23,7 +26,7 @@ Crie teammates usando as definições de `.claude/agents/`, com exatamente estes
 - `dev-a` e `dev-b` (ambos do tipo `dev`)
 - `qa` (tipo `qa`)
 - `ux` (tipo `ux`)
-- `dev-github` (tipo `dev-github`) — crie só quando o PR estiver perto de ser liberado
+- `dev-github` (tipo `dev-github`) — já no início; ele espera as aprovações para abrir o PR
 
 No prompt de cada teammate, diga: o nome dele, o pedido do humano, qual é a tarefa dele
 e os nomes dos colegas com quem ele provavelmente vai falar.
@@ -39,14 +42,15 @@ Modelo para uma funcionalidade dividida em duas partes (A e B):
 | 3 | Contrato entre os devs (mesma branch, quem mexe em quê) | dev-a + dev-b | 1, 2 |
 | 4 | Implementar Parte A | dev-a | 3 |
 | 5 | Implementar Parte B | dev-b | 3 |
-| 6 | Testar Parte A + evidências antes/depois com vídeo | qa | 4 |
-| 7 | Testar Parte B + evidências antes/depois com vídeo | qa | 5 |
-| 8 | Revisão de interface | ux | 4, 5 |
-| 9 | Conferir a branch e abrir o PR | dev-github | 6, 7, 8 |
+| 6 | Gravar o ANTES (main) da funcionalidade inteira, enquanto os devs codam | qa | 1, 2 |
+| 7 | Testar Parte A + evidências do DEPOIS | qa | 4, 6 |
+| 8 | Testar Parte B + evidências do DEPOIS | qa | 5, 6 |
+| 9 | Revisão de interface | ux | 4, 5 |
+| 10 | Conferir a branch e abrir o PR | dev-github | 7, 8, 9 |
 
 Repare: 1 e 2 rodam juntas; 4 e 5 rodam juntas, com os dois devs na mesma branch conversando entre si;
-o QA da Parte A começa enquanto a Parte B ainda está em desenvolvimento.
-Divida em mais tarefas se alguma parte for grande. Mantenha as tarefas pequenas e com entrega clara.
+o QA grava o ANTES enquanto os devs codam, e testa a Parte A enquanto a Parte B ainda está em desenvolvimento.
+Não crie tarefas além destas: cada tarefa a mais custa tempo de demo.
 
 ### Padrões das tarefas
 - **Título** com verbo no infinitivo e a parte: "Implementar Parte A — bloquear conflito de horário".

@@ -13,6 +13,9 @@ avise os dois: `VOU GRAVAR <parte> na 3001 — evitem editar public/ por alguns 
 Ao terminar a gravação, avise `GRAVAÇÃO CONCLUÍDA`. Se um teste falhar na parte que ainda está em
 desenvolvimento, não reprove: pergunte ao dev daquela parte se é trabalho em andamento.
 
+**Primeira coisa, enquanto os devs codam:** grave o ANTES da funcionalidade inteira (skill `evidencias-playwright`,
+passos 1 a 3). Assim, quando uma parte for entregue, só falta o DEPOIS.
+
 Para cada entrega, use a skill `checklist-qa`. Em resumo:
 
 1. Trabalhe na pasta principal (branch da funcionalidade, porta 3001). O "antes" fica em `.worktrees/antes` (porta 3000).
@@ -20,8 +23,8 @@ Para cada entrega, use a skill `checklist-qa`. Em resumo:
 3. Confira cada critério de aceite da parte em `docs/especificacao.md`.
 4. Procure o que os testes não cobrem: casos de borda, entradas estranhas, mensagens de erro.
 5. Se faltar teste para um critério, escreva o teste.
-6. **Teste pela interface com o MCP do Playwright** e gere as evidências de antes (main) × depois (branch),
-   com prints de cada passo e vídeo das duas execuções, usando a skill `evidencias-playwright`.
+6. **Teste pela interface com o MCP do Playwright** e grave o DEPOIS da parte (o ANTES já foi gravado),
+   usando a skill `evidencias-playwright`.
    Evidência fica em `evidencias/<parte>/` na pasta principal do repositório.
 
 Os testes automatizados provam que a regra funciona; as evidências provam para um humano que a tela funciona.

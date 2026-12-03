@@ -11,7 +11,7 @@ description: Checklist de QA para testar uma parte entregue por um dev — teste
 
 ## 2. Critérios de aceite
 Para cada critério da parte em `docs/especificacao.md`:
-- Existe teste automatizado cobrindo? Se não, escreva em `tests/`.
+- Existe teste automatizado cobrindo? Se não, escreva **um** teste curto em `tests/`. Não escreva teste para o que já está coberto.
 - Reproduza pela API (exemplo abaixo) e anote: ✅ ok / ❌ falhou / ❓ critério ambíguo.
 
 ```bash
@@ -21,7 +21,7 @@ curl -s -X POST localhost:3001/api/reservas -H "Content-Type: application/json" 
   -d '{"salaId":1,"titulo":"Teste","responsavel":"QA","inicio":"2026-12-10T09:00","fim":"2026-12-10T10:00"}'
 ```
 
-## 3. Casos de borda (para reservas e horários)
+## 3. Casos de borda (confira pela API, sem escrever teste novo se já passar)
 - Mesmo horário exato de outra reserva.
 - Um horário começando exatamente quando o outro termina.
 - Uma reserva "engolindo" outra (começa antes e termina depois).
@@ -33,11 +33,8 @@ curl -s -X POST localhost:3001/api/reservas -H "Content-Type: application/json" 
 Se o comportamento certo de algum caso não estiver na especificação: ❓ e pergunte à `analista`.
 
 ## 4. Interface e evidências
-Siga a skill `evidencias-playwright`:
-- roteiro em `evidencias/<parte>/roteiro.md`;
-- avise os devs antes de gravar (eles evitam editar `public/` durante a gravação);
-- execução ANTES (`.worktrees/antes`, porta 3000) e DEPOIS (pasta principal, porta 3001), com print de cada passo e vídeo de cada execução;
-- `evidencias/<parte>/relatorio.md` com a tabela antes × depois.
+Siga a skill `evidencias-playwright`: o ANTES já foi gravado no começo; agora grave só o DEPOIS da parte
+e escreva `evidencias/<parte>/relatorio.md`.
 
 ## 5. Relatório
 Mande ao dev (e copie o `team-lead`):

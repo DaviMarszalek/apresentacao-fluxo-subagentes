@@ -72,6 +72,14 @@ e deixe a parte bloqueada isolada e sinalizada.
 - Use a lista de tarefas compartilhada: marque a tarefa como em andamento ao começar e como concluída ao terminar.
   Tarefa concluída sem `npm test` passando não é tarefa concluída.
 
+## Tempo: a demo inteira cabe em 15 minutos
+
+Meta: **PR aberto em até 12 minutos** depois que o pedido é colado. Para isso, todo agente:
+- Faz o mínimo que cumpre o critério de aceite. Nada de melhoria, refatoração ou documento extra.
+- Escreve curto: mensagens em poucas linhas, documentos de no máximo uma tela.
+- Não espera quando pode adiantar algo que não depende de ninguém.
+- Problema que não bloqueia o uso vira pendência no PR, não nova rodada de trabalho.
+
 ## Rastro para a plateia
 
 Esta é uma demo. Deixe o raciocínio visível:
