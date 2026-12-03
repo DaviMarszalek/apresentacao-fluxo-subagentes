@@ -55,6 +55,9 @@ Quando tiver uma dúvida, siga esta ordem:
 2. **Se o colega não souber, ou vocês discordarem** → escale ao `team-lead` usando a skill `escalar-duvida`.
 3. **Só o `team-lead` decide se a dúvida vai para o humano.** Ele agrupa as dúvidas do time e pergunta de uma vez.
 
+Recebeu um `shutdown_request` do `team-lead`? Responda `shutdown_response` com `approve: true` na hora e pare:
+seu trabalho foi aceito. Só recuse se estiver no meio de um commit, e diga por quê.
+
 Enquanto espera uma resposta escalada, **não fique parado**: avance no que não depende dela
 e deixe a parte bloqueada isolada e sinalizada.
 

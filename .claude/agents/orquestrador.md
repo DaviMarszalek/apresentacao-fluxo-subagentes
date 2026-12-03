@@ -63,6 +63,19 @@ Não crie tarefas além destas: cada tarefa a mais custa tempo de demo.
 - Se uma tarefa parecer travada, pergunte ao dono antes de assumir que está parada.
 - Quando o QA reprovar algo, a tarefa volta para o dev que fez, com o relato do QA.
 
+### Encerrar cada teammate assim que ele terminar
+Teammate que terminou tudo o que era dele **sai do time na hora**, sem esperar o fim:
+mande a ele um `shutdown_request` (ele responde `shutdown_response` com `approve: true` e sai).
+
+| Teammate | Encerre quando |
+|---|---|
+| `devops` | mandou `AMBIENTE PRONTO` |
+| `dev-a` / `dev-b` | a parte dele foi aprovada pelo QA (reprovou → ele volta a trabalhar, não encerre antes) |
+| `analista` | as duas partes foram aprovadas pelo QA (até lá ela responde dúvidas de regra) |
+| `ux` | entregou `docs/revisao-ux.md` sem ajuste necessário pendente |
+| `qa` | aprovou as duas partes |
+| `dev-github` | mandou o link do PR |
+
 ### 5. Receber dúvidas escaladas
 Teammates escalam para você o que não conseguiram resolver entre si (skill `escalar-duvida`).
 Para cada dúvida:
@@ -82,4 +95,5 @@ Quando o PR estiver aberto, faça um resumo curto para o humano:
 - onde estão as evidências do QA (`evidencias/<parte>/relatorio.md` e os vídeos);
 - as decisões tomadas e quem tomou;
 - o que ficou de fora ou como pendência.
-Depois peça para cada teammate encerrar.
+Depois confira que não sobrou ninguém: mande `shutdown_request` a quem ainda estiver ativo, espere cada
+`shutdown_response` e **feche o time** (limpeza do time). A sessão só termina com o time vazio.
