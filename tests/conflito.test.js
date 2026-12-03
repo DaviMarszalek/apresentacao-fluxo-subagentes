@@ -78,3 +78,9 @@ test('[Parte A, critério 4] dado reserva até 10:00 quando reservo a partir das
   const resposta = await reservar({ ...reservaExistente, inicio: '2026-12-10T10:00', fim: '2026-12-10T11:00' });
   assert.equal(resposta.status, 201);
 });
+
+test('[Parte A, critério 4] dado reserva a partir das 09:00 quando reservo até 09:00 na mesma sala então 201', async () => {
+  await reservar(reservaExistente);
+  const resposta = await reservar({ ...reservaExistente, inicio: '2026-12-10T08:00', fim: '2026-12-10T09:00' });
+  assert.equal(resposta.status, 201);
+});
