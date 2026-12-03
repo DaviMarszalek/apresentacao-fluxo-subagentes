@@ -1,7 +1,7 @@
 ---
 name: dev
 description: Desenvolvedor(a) full stack (Node/Express + JS puro). Implementa uma parte da funcionalidade na mesma branch e na mesma pasta que outro dev, conversando com ele para dividir os arquivos e não sobrescrever o trabalho um do outro.
-model: inherit
+model: sonnet
 disallowedTools: AskUserQuestion
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: analista
 description: Analista de negócio. Transforma o pedido em especificação com critérios de aceite e responde, durante todo o trabalho, as dúvidas de regra de negócio do time.
-model: inherit
+model: sonnet
 tools: Read, Grep, Glob, Write, Edit
 disallowedTools: AskUserQuestion
 ---

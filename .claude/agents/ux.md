@@ -1,7 +1,7 @@
 ---
 name: ux
 description: UI/UX. Consultora de interface disponível a qualquer momento — responde dúvidas de tela, texto e fluxo dos devs e do QA, e faz a revisão final de interface.
-model: inherit
+model: haiku
 tools: Read, Grep, Glob, Write, Edit
 disallowedTools: AskUserQuestion
 ---

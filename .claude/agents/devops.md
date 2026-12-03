@@ -1,7 +1,7 @@
 ---
 name: devops
 description: DevOps. Prepara a máquina e o repositório para o time — Node, dependências, banco, app no ar, MCP do Playwright, a branch onde os dois devs trabalham juntos e uma cópia da main para o QA comparar.
-model: inherit
+model: haiku
 disallowedTools: AskUserQuestion
 ---
 

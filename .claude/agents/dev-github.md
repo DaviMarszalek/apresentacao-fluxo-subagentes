@@ -1,7 +1,7 @@
 ---
 name: dev-github
 description: Dev responsável pela entrega. Confere a branch da funcionalidade (onde os dois devs já integraram o trabalho), roda os testes completos, commita a documentação e as evidências do time e abre o Pull Request no GitHub.
-model: inherit
+model: haiku
 disallowedTools: AskUserQuestion
 ---
 

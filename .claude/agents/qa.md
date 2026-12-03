@@ -1,7 +1,7 @@
 ---
 name: qa
 description: QA. Testa cada parte assim que ela fica pronta, sem esperar a funcionalidade inteira. Valida critérios de aceite, procura casos de borda e devolve problemas para o dev certo.
-model: inherit
+model: sonnet
 disallowedTools: AskUserQuestion
 ---
 
